@@ -110,7 +110,7 @@ The options above are:
 * ```--bowtie2-options``` Options for bowtie2 to use, in quotations. The options "--very-sensitive" and "--dovetail" in this set alignment parameters to be very sensitive and sets cases where mates extend past each other to be concordant (i.e. they will be called as contaminants and be excluded).
 * ```--remove-intermediate-output``` Intermediate files, including large FASTQs, will be removed.
 
-The output files are in ```kneaddata_out```, which also contains a logfiles containing the commands run. There are a number of FASTQs in this directory, but we are only interested in the files ending in "_paired_1.fastq" and "_paired_2.fastq", which are the forward and reverse reads in pairs that both passed the filtering criteria and were not mapped as contaminants. If you are interested in seeing which reads were called as contaminants they are in the "contam" FASTQs. The passing reads where the other read-pair failed either pre-processing step are in the "unmatched" FASTQs. These sequences can still be useful, but in this case we will exclude them from downstream steps. **Note that you should ignore the "R1" in the output files - the reverse reads will end with "_2.fastq".**
+The output files are in ```kneaddata_out```, which also contains a logfiles containing the commands run. There are a number of FASTQs in this directory, but we are only interested in the files ending in "_paired_1.fastq" and "_paired_2.fastq", which are the forward and reverse reads in pairs that both passed the filtering criteria and were not mapped as contaminants. If you are interested in seeing which reads were called as contaminants they are in the "contam" FASTQs. **The passing reads where the other read-pair failed either pre-processing step are in the "unmatched" FASTQs. These sequences can still be useful, but in this case we will exclude them from downstream steps**. **Note that you should ignore the "R1" in the output files - the reverse reads will end with "_2.fastq".**
 
 To run ```kneaddata``` on all samples with a single command check out [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Sequencing-Pre-processing), which describes how this can be done using the ```parallel``` command.
 
@@ -129,7 +129,7 @@ Lastly, since we didn't stitch the paired-end reads together at the beginning of
 mkdir kneaddata_out/contam_seq
 
 mv kneaddata_out/*_contam_*fastq kneaddata_out/contam_seq
-
+# it is a wrapper for cat
 concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq  
 ```
 
